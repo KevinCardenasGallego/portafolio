@@ -2,24 +2,37 @@
    Tokens
    ========================================================================== */
 :root{
-  --bg: #0b0e13;
-  --bg-soft: #0e1218;
-  --surface: #121821;
-  --surface-2: #171e29;
-  --surface-hover: #161d27;
-  --border: #1e2733;
-  --border-strong: #2a3545;
+  /* Pizarra: la de la clase de matemáticas y la táctica del fútbol */
+  --bg: #0c1311;
+  --bg-rgb: 12, 19, 17;
+  --bg-soft: #0f1714;
+  --surface: #141e1a;
+  --surface-2: #19241f;
+  --surface-hover: #18231e;
+  --border: #22302a;
+  --border-strong: #314239;
 
-  --text: #e8edf2;
-  --text-muted: #9ba7b4;
-  --text-subtle: #6f7b89;
+  /* Tiza */
+  --text: #ede9df;
+  --text-muted: #a7afa6;
+  --text-subtle: #7d877f;
 
-  /* Verde de marca de Action EV */
-  --accent: #2ed7b2;
-  --accent-hover: #5be3c6;
-  --accent-soft: rgba(46, 215, 178, 0.10);
-  --accent-border: rgba(46, 215, 178, 0.30);
-  --accent-ink: #04241d;
+  /* Madera y bronce de guitarra */
+  --accent: #e8a95c;
+  --accent-rgb: 232, 169, 92;
+  --accent-hover: #f2c288;
+  --accent-soft: rgba(var(--accent-rgb), 0.10);
+  --accent-border: rgba(var(--accent-rgb), 0.32);
+  --accent-ink: #2a1803;
+
+  /* Verde cancha, solo para estados (en producción, disponible) */
+  --pitch: #62c98c;
+  --pitch-rgb: 98, 201, 140;
+  --pitch-soft: rgba(var(--pitch-rgb), 0.10);
+  --pitch-border: rgba(var(--pitch-rgb), 0.30);
+
+  /* Cuadrícula de cuaderno del fondo */
+  --grid-line: rgba(237, 233, 223, 0.035);
 
   --radius: 14px;
   --radius-sm: 10px;
@@ -48,12 +61,28 @@ body{
   line-height: 1.6;
   color: var(--text);
   background:
-    radial-gradient(1100px 520px at 90% -8%, rgba(46, 215, 178, 0.07), transparent 65%),
+    radial-gradient(1100px 520px at 90% -8%, rgba(var(--accent-rgb), 0.08), transparent 65%),
+    radial-gradient(900px 600px at 0% 100%, rgba(var(--pitch-rgb), 0.04), transparent 70%),
     var(--bg);
   background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+}
+
+/* Hoja cuadriculada que se desvanece hacia abajo */
+body::before{
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 32px 32px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 70% 0%, #000 30%, transparent 100%);
+  mask-image: radial-gradient(ellipse 80% 70% at 70% 0%, #000 30%, transparent 100%);
 }
 
 h1, h2, h3, h4{
@@ -76,7 +105,7 @@ img{ display: block; max-width: 100%; }
 button{ font: inherit; }
 
 ::selection{
-  background: rgba(46, 215, 178, 0.28);
+  background: rgba(var(--accent-rgb), 0.30);
   color: var(--text);
 }
 
@@ -532,9 +561,9 @@ button{ font: inherit; }
 }
 
 .badge-status{
-  border-color: var(--accent-border);
-  background: var(--accent-soft);
-  color: var(--accent);
+  border-color: var(--pitch-border);
+  background: var(--pitch-soft);
+  color: var(--pitch);
 }
 
 .badge-status::before{
@@ -927,8 +956,8 @@ button{ font: inherit; }
   align-items: flex-start;
   padding: 14px 16px;
   border-radius: var(--radius-sm);
-  border: 1px solid var(--accent-border);
-  background: var(--accent-soft);
+  border: 1px solid var(--pitch-border);
+  background: var(--pitch-soft);
 }
 
 .availability p{
@@ -947,8 +976,8 @@ button{ font: inherit; }
   margin-top: 7px;
   flex-shrink: 0;
   border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 0 4px rgba(46, 215, 178, 0.18);
+  background: var(--pitch);
+  box-shadow: 0 0 0 4px rgba(var(--pitch-rgb), 0.18);
 }
 
 /* ==========================================================================
@@ -1007,7 +1036,7 @@ button{ font: inherit; }
     justify-content: space-between;
     height: 60px;
     padding: 0 16px;
-    background: rgba(11, 14, 19, 0.88);
+    background: rgba(var(--bg-rgb), 0.88);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border);

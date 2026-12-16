@@ -100,7 +100,7 @@ export default function Proyectos() {
         <h1 className="page-title">Proyectos</h1>
         <p className="page-description">
           Una selección de proyectos en los que he trabajado, desde plataformas full stack en
-          producción hasta herramientas de IA y trabajo académico.
+          producción hasta ingeniería de datos y trabajo académico.
         </p>
       </header>
 
