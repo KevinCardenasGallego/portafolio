@@ -19,7 +19,7 @@ export default function Experiencia() {
       description: "Cofundé la compañía y lidero toda su área tecnológica desde el inicio: planeé y dirigí el desarrollo de su plataforma de gestión de carga de vehículos eléctricos para copropiedades, que abarca datos y analítica, agentes de inteligencia artificial, automatizaciones, facturación electrónica y pasarelas de pago.",
       achievements: [
         "Diseñé la arquitectura y construí la base del producto: backend FastAPI, frontend web React/TypeScript y app móvil React Native",
-        "Lidero al equipo de desarrollo y el flujo de entrega por entornos dev → QA → producción",
+        "Lidero al equipo de desarrollo: definí su flujo de trabajo con pull requests, pruebas automáticas en CI y promoción controlada entre entornos dev → QA → producción (más de 300 pull requests integrados en 2026)",
         "Dirigí la integración con cargadores (Wallbox, Tuya y protocolo OCPP 1.6J), pagos con Wompi y facturación electrónica DIAN",
         "Desarrollé el BI para la gerencia (metas, usabilidad, ventas por sede, proyecciones) y los informes de gestión",
         "Incorporamos IA: asistente conversacional en WhatsApp y lectura automática de pliegos tarifarios y facturas en PDF",
@@ -101,8 +101,8 @@ export default function Experiencia() {
     {
       degree: "Maestría en Matemáticas",
       institution: "Universidad de Antioquia",
-      period: "2024 - 2026 (grado 2026-2)",
-      description: "Trabajo de grado: «Ecuaciones Diferenciales Estocásticas Regresivas: una Introducción» — movimiento browniano, integral de Itô, teoría de EDERs y su aproximación numérica en el modelo de Black–Scholes. En sustentación."
+      period: "2024 - 2026",
+      description: "Trabajo de grado sustentado en 2026: «Ecuaciones Diferenciales Estocásticas Regresivas: una Introducción» — movimiento browniano, integral de Itô, teoría de EDERs y su aproximación numérica en el modelo de Black–Scholes."
     },
     {
       degree: "Matemático",

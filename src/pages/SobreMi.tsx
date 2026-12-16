@@ -34,9 +34,9 @@ export default function SobreMi() {
       <div className="about-layout">
         <div className="prose">
           <p className="lead">
-            Soy matemático y desarrollador full stack, apasionado por la tecnología, los datos
-            y las matemáticas, con experiencia en el desarrollo de soluciones de software y
-            análisis de datos de alto impacto.
+            Soy matemático, desarrollador full stack y líder técnico. Me apasiona convertir
+            problemas reales en productos de software y datos que funcionan, y liderar a los
+            equipos que los construyen.
           </p>
 
           <h2 className="section-title">Mi trayectoria</h2>
@@ -49,9 +49,26 @@ export default function SobreMi() {
           </p>
           <p>
             Complemento el ejercicio profesional con la docencia: desde 2024 soy profesor de
-            cátedra en el Instituto de Matemáticas de la Universidad de Antioquia, donde estoy
-            terminando la maestría en Matemáticas con una monografía sobre ecuaciones
+            cátedra en el Instituto de Matemáticas de la Universidad de Antioquia, donde terminé
+            y sustenté la maestría en Matemáticas con una monografía sobre ecuaciones
             diferenciales estocásticas regresivas.
+          </p>
+
+          <h2 className="section-title">Liderazgo</h2>
+          <p>
+            En Action EV lidero al equipo de desarrollo desde la fundación de la compañía:
+            defino la arquitectura y las prioridades técnicas, reviso e integro el trabajo del
+            equipo y establecí un flujo de entrega con pull requests, pruebas automáticas y
+            entornos de desarrollo, QA y producción. En 2026 integramos más de 300 pull requests.
+            También represento la tecnología de la compañía ante clientes, aliados y el sector,
+            como en el Congreso Nacional de Propiedad Horizontal.
+          </p>
+          <p>
+            Antes, como director general de Ashtronic, dirigí la operación de la empresa y
+            equipos multidisciplinarios en proyectos de inteligencia artificial, automatización
+            y analítica, y gestioné la relación con clientes y aliados estratégicos. La docencia
+            completa esa faceta: explicar con claridad lo difícil es lo mismo que necesito para
+            alinear a un equipo alrededor de una decisión técnica.
           </p>
 
           <h2 className="section-title">Filosofía de trabajo</h2>

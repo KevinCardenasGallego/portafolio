@@ -38,7 +38,7 @@ export default function Habilidades() {
     },
     {
       category: "Liderazgo & Gestión",
-      items: ["Dirección de Tecnología (CTO)", "Gestión de Equipos", "Arquitectura de Soluciones", "Metodologías Ágiles", "Toma de Decisiones Data-Driven"]
+      items: ["Dirección de Tecnología (CTO)", "Liderazgo de Equipos de Desarrollo", "Revisión de Código y Pull Requests", "Arquitectura de Soluciones", "Metodologías Ágiles", "Relación con Clientes y Aliados", "Toma de Decisiones Data-Driven"]
     },
     {
       category: "Matemáticas",
@@ -55,7 +55,7 @@ export default function Habilidades() {
     { icon: 'target', title: 'Resolución de problemas', text: 'Análisis profundo y soluciones creativas a desafíos técnicos complejos' },
     { icon: 'zap', title: 'Desarrollo ágil', text: 'Iteración rápida y entrega continua de valor' },
     { icon: 'trendingUp', title: 'Optimización', text: 'Mejora de rendimiento y eficiencia de sistemas' },
-    { icon: 'users', title: 'Trabajo en equipo', text: 'Colaboración efectiva en equipos multidisciplinarios' },
+    { icon: 'users', title: 'Liderazgo de equipos', text: 'Dirección técnica, revisión de código y acompañamiento del equipo hasta producción' },
   ];
 
   return (

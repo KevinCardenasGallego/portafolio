@@ -28,9 +28,9 @@ export default function Inicio() {
           </h1>
           <p className="hero-role">Desarrollador Full Stack · Ingeniería de Datos · Matemático</p>
           <p className="hero-description">
-            Construyo productos de software y datos de extremo a extremo: APIs, frontends,
-            apps móviles, pipelines e integraciones con IA. Enfocado en soluciones mantenibles,
-            medibles y listas para producción.
+            Lidero equipos técnicos y construyo productos de software y datos de extremo a
+            extremo: APIs, frontends, apps móviles, pipelines e integraciones con IA. Enfocado en
+            soluciones mantenibles, medibles y listas para producción.
           </p>
           <div className="hero-cta">
             <a href={WHATSAPP_HELLO_URL} target="_blank" rel="noreferrer" className="btn btn-primary">
