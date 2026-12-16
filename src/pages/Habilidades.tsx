@@ -8,34 +8,46 @@ interface Skill {
 export default function Habilidades() {
   const skills: Skill[] = [
     {
+      category: "Desarrollo Full Stack",
+      items: ["Python", "FastAPI", "Django", "SQLAlchemy", "React", "TypeScript", "React Native", "Expo", "JavaScript", "Material UI", "Tailwind CSS", "HTML/CSS"]
+    },
+    {
+      category: "IA Generativa & Automatización",
+      items: ["Gemini API", "Claude API", "Nano Banana", "Agentes con Function Calling", "Clasificación con LLMs", "Extracción de Datos desde PDF e Imágenes", "Automatización de Procesos"]
+    },
+    {
       category: "Analítica de Datos",
       items: ["PySpark", "Databricks", "Delta Lake", "BigQuery", "Cloud Storage", "Dataproc", "Python", "SQL"]
     },
     {
-      category: "Cloud & Infraestructura",
-      items: ["GCP (BigQuery, Cloud Storage, Dataproc)", "AWS (S3, Lambda)", "Docker", "Serverless"]
-    },
-    {
-      category: "Desarrollo Full Stack",
-      items: ["Python", "React", "TypeScript", "JavaScript", "HTML/CSS"]
+      category: "Cloud & DevOps",
+      items: ["AWS (ECS, ECR, RDS, S3, Lambda, Amplify)", "GCP (BigQuery, Cloud Storage, Dataproc)", "Docker / Docker Compose", "GitHub Actions (CI/CD)", "Nginx / Caddy", "Serverless"]
     },
     {
       category: "Bases de Datos",
       items: ["PostgreSQL", "MySQL", "MongoDB", "DynamoDB"]
     },
     {
+      category: "Integraciones",
+      items: ["Wompi", "Mercado Pago", "Facturación Electrónica DIAN", "WhatsApp Cloud API", "Gmail API / IMAP", "OCPP 1.6J", "Wallbox API", "Tuya API"]
+    },
+    {
+      category: "Calidad & Testing",
+      items: ["pytest", "Vitest", "Pruebas e2e", "mypy", "ruff", "ESLint"]
+    },
+    {
       category: "Liderazgo & Gestión",
-      items: ["Gestión de Equipos", "Arquitectura de Soluciones", "Metodologías Ágiles", "Toma de Decisiones Data-Driven"]
+      items: ["Dirección de Tecnología (CTO)", "Gestión de Equipos", "Arquitectura de Soluciones", "Metodologías Ágiles", "Toma de Decisiones Data-Driven"]
     },
     {
       category: "Matemáticas",
-      items: ["Ecuaciones Diferenciales Estocásticas", "Estadística", "Álgebra Lineal", "Cálculo", "Modelado Matemático"]
+      items: ["Ecuaciones Diferenciales Estocásticas", "Cálculo Estocástico", "Probabilidad", "Métodos Numéricos", "Álgebra Lineal", "Cálculo", "Modelado Matemático"]
     }
   ];
 
   const tools = [
-    "Git", "GitHub", "VS Code", "Databricks", "Docker", 
-    "GCP Console", "AWS Console", "Jupyter", "Postman"
+    "Git", "GitHub", "VS Code", "Databricks", "Docker",
+    "GCP Console", "AWS Console", "Jupyter", "Postman", "LaTeX"
   ];
 
   return (

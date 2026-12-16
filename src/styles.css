@@ -267,6 +267,7 @@ body{
   display: flex;
   gap: 16px;
   flex-wrap: wrap;
+  justify-content: center;
 }
 
 /* Buttons */
@@ -420,6 +421,10 @@ body{
 
 .profile-location{
   color: var(--muted);
+}
+
+.profile-cv{
+  margin-top: 16px;
 }
 
 /* Projects Sections */
@@ -959,7 +964,7 @@ body{
   margin-top: 24px;
 }
 
-.btn-whatsapp, .btn-email, .btn-linkedin{
+.btn-whatsapp, .btn-email, .btn-linkedin, .btn-cv{
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1010,6 +1015,18 @@ body{
   border-color: #005885;
   transform: translateY(-2px);
   box-shadow: 0 8px 20px rgba(0, 119, 181, 0.3);
+}
+
+.btn-cv{
+  background: transparent;
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn-cv:hover{
+  background: rgba(110, 231, 183, 0.10);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(110, 231, 183, 0.2);
 }
 
 .btn-icon{

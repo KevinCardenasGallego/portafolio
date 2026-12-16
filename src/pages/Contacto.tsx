@@ -1,4 +1,5 @@
 import React from 'react';
+import { CV_URL, CV_FILENAME } from '../data/cv';
 
 export default function Contacto() {
   const contactMethods = [
@@ -107,6 +108,11 @@ export default function Contacto() {
             >
               <span className="btn-icon">💼</span>
               Conectar en LinkedIn
+            </a>
+
+            <a href={CV_URL} download={CV_FILENAME} className="btn btn-cv">
+              <span className="btn-icon">📄</span>
+              Descargar hoja de vida
             </a>
           </div>
 

@@ -12,37 +12,53 @@ interface Experience {
 export default function Experiencia() {
   const experiences: Experience[] = [
     {
+      position: "CTO & Cofundador",
+      company: "Action EV S.A.S.",
+      period: "Febrero 2026 - Actual",
+      description: "Cofundé la compañía y lidero toda su área tecnológica desde el inicio: planeé y dirigí el desarrollo de su plataforma de gestión de carga de vehículos eléctricos para copropiedades, que abarca datos y analítica, agentes de inteligencia artificial, automatizaciones, facturación electrónica y pasarelas de pago.",
+      achievements: [
+        "Diseñé la arquitectura y construí la base del producto: backend FastAPI, frontend web React/TypeScript y app móvil React Native",
+        "Lidero al equipo de desarrollo y el flujo de entrega por entornos dev → QA → producción",
+        "Dirigí la integración con cargadores (Wallbox, Tuya y protocolo OCPP 1.6J), pagos con Wompi y facturación electrónica DIAN",
+        "Desarrollé el BI para la gerencia (metas, usabilidad, ventas por sede, proyecciones) y los informes de gestión",
+        "Incorporamos IA: asistente de WhatsApp con Gemini y lectura automática de pliegos tarifarios y facturas en PDF",
+        "Infraestructura y operación en AWS (ECS, ECR, RDS, S3, Amplify) con CI/CD en GitHub Actions",
+        "Presenté la plataforma en el Congreso Nacional de Propiedad Horizontal (La Lonja, 2026)"
+      ],
+      technologies: ["Python", "FastAPI", "React", "TypeScript", "React Native", "MySQL", "AWS", "GitHub Actions", "Gemini API", "OCPP", "IoT"]
+    },
+    {
       position: "Consultor & Desarrollador Freelance Full Stack",
       company: "Independiente",
       period: "Enero 2026 - Actual",
-      description: "Trabajo de forma independiente diseñando, desarrollando y operando plataformas a la medida para clientes privados: arquitectura, desarrollo full stack, integraciones con hardware y pasarelas de pago, despliegue en la nube y CI/CD.",
+      description: "En paralelo, diseño, desarrollo y opero plataformas a la medida y herramientas de automatización con IA para clientes privados: arquitectura, desarrollo full stack, integraciones, despliegue en la nube y CI/CD.",
       achievements: [
-        "Plataformas en producción para clientes privados con CI/CD en GitHub Actions y despliegue en AWS ECS / Amplify",
-        "Diseño end-to-end: backend FastAPI, frontend React/TypeScript, app móvil React Native y bases de datos MySQL",
-        "Integraciones con hardware IoT (Wallbox, Tuya) y pasarelas de pago (Wompi, Mercado Pago)",
-        "Consultoría en arquitectura, ingeniería de datos y soluciones de IA para optimización de procesos",
+        "Plataformas en producción para clientes privados con CI/CD en GitHub Actions y despliegue en AWS ECS o VPS",
+        "Diseño end-to-end: backend FastAPI, frontend React/TypeScript y bases de datos MySQL / PostgreSQL",
+        "Automatizaciones con IA generativa: clasificación de correos con LLMs (Gemini, Claude) y generación de catálogos e imágenes de producto con Nano Banana",
+        "Integraciones con pasarelas de pago (Wompi, Mercado Pago)",
         "Gestión directa de la relación con cliente: levantamiento de requerimientos, entrega y operación"
       ],
-      technologies: ["FastAPI", "React", "TypeScript", "React Native", "MySQL", "Docker", "AWS ECS", "AWS Amplify", "GitHub Actions", "Python", "IA"]
+      technologies: ["FastAPI", "React", "TypeScript", "PostgreSQL", "MySQL", "Docker", "AWS ECS", "GitHub Actions", "Gemini API", "Claude API"]
     },
     {
       position: "Profesor de Cátedra",
       company: "Universidad de Antioquia — Instituto de Matemáticas",
       period: "Agosto 2024 - Actual",
-      description: "En paralelo a mi trabajo como consultor, ejerzo como docente universitario en el Instituto de Matemáticas, enfocado en el desarrollo del razonamiento lógico y el pensamiento crítico de los estudiantes.",
+      description: "Ejerzo como docente universitario en el Instituto de Matemáticas, buscando que los estudiantes entiendan el porqué de cada resultado y no solo el procedimiento, y conectando la teoría con problemas concretos de la industria.",
       achievements: [
-        "Diseño e imparto clases en cursos de matemáticas a nivel de pregrado",
+        "He dictado Álgebra y Trigonometría, Geometría Vectorial, Geometría Euclidiana, Geometría Básica y Cálculo Diferencial",
         "Promuevo el razonamiento lógico y el pensamiento crítico",
         "Diseño material didáctico, evaluaciones y acompañamiento académico",
-        "Combino la docencia con la práctica profesional como consultor"
+        "Llevo al salón ejemplos reales de mi experiencia en software y datos"
       ],
       technologies: ["Docencia", "Matemáticas", "Pensamiento Crítico", "Razonamiento Lógico"]
     },
     {
       position: "Director General & Desarrollador Full Stack",
-      company: "Ashtronic",
-      period: "2024 - Enero 2026",
-      description: "Liderazgo estratégico y desarrollo técnico: dirigí equipos multidisciplinarios, gestioné relaciones con clientes y alianzas, mientras desarrollaba soluciones full stack, ingeniería de datos, pipelines de analítica y soluciones de IA.",
+      company: "Ashtronic S.A.S.",
+      period: "Junio 2024 - Enero 2026",
+      description: "Liderazgo estratégico y desarrollo técnico: dirigí equipos multidisciplinarios y un portafolio de proyectos de inteligencia artificial, automatización y analítica de datos, gestioné relaciones con clientes y alianzas, y desarrollé soluciones full stack.",
       achievements: [
         "Dirigí la estrategia de la compañía y la gestión de equipos multidisciplinarios",
         "Desarrollé aplicaciones web completas con stack moderno (React, Python, TypeScript)",
@@ -84,14 +100,14 @@ export default function Experiencia() {
     {
       degree: "Maestría en Matemáticas",
       institution: "Universidad de Antioquia",
-      period: "2024 - Actualidad",
-      description: "Ecuaciones Diferenciales Estocásticas"
+      period: "2024 - 2026 (grado 2026-2)",
+      description: "Trabajo de grado: «Ecuaciones Diferenciales Estocásticas Regresivas: una Introducción» — movimiento browniano, integral de Itô, teoría de EDERs y su aproximación numérica en el modelo de Black–Scholes. En sustentación."
     },
     {
       degree: "Matemático",
       institution: "Universidad de Antioquia",
       period: "2018 - 2023",
-      description: "Formación rigurosa en matemáticas puras y aplicadas"
+      description: "Trabajo de grado: «Definiciones inductivas» (2023). Monitor académico (2022–2023) en Cálculo, Álgebra Lineal, Geometría Vectorial y Álgebra y Trigonometría."
     }
   ];
 
