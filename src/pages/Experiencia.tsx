@@ -1,4 +1,5 @@
 import React from 'react';
+import Icon from '../components/Icon';
 
 interface Experience {
   position: string;
@@ -113,53 +114,58 @@ export default function Experiencia() {
 
   return (
     <div className="page-content">
-      <h1 className="page-title">Experiencia</h1>
-      
-      <div className="experience-section">
-        <h2 className="section-subtitle">Experiencia Profesional</h2>
-        <div className="timeline">
-          {experiences.map((exp, index) => (
-            <div key={index} className="timeline-item">
-              <div className="timeline-marker"></div>
-              <div className="timeline-content">
+      <header className="page-header">
+        <span className="eyebrow">Trayectoria</span>
+        <h1 className="page-title">Experiencia</h1>
+      </header>
+
+      <section className="page-section">
+        <h2 className="section-title">Experiencia profesional</h2>
+        <ol className="timeline">
+          {experiences.map((exp) => (
+            <li key={`${exp.position}-${exp.company}`} className="timeline-item">
+              <span className="timeline-marker" aria-hidden="true" />
+              <article className="card timeline-card">
                 <div className="exp-header">
-                  <h3 className="exp-position">{exp.position}</h3>
+                  <div>
+                    <h3 className="card-title">{exp.position}</h3>
+                    <div className="exp-company">{exp.company}</div>
+                  </div>
                   <span className="exp-period">{exp.period}</span>
                 </div>
-                <div className="exp-company">{exp.company}</div>
-                <p className="exp-description">{exp.description}</p>
-                
-                <h4 className="exp-achievements-title">Logros destacados:</h4>
-                <ul className="exp-achievements">
+                <p className="card-text">{exp.description}</p>
+
+                <ul className="check-list">
                   {exp.achievements.map((achievement, i) => (
                     <li key={i}>{achievement}</li>
                   ))}
                 </ul>
 
-                <div className="exp-tech">
-                  {exp.technologies.map((tech, i) => (
-                    <span key={i} className="tech-badge">{tech}</span>
+                <div className="tag-list">
+                  {exp.technologies.map((tech) => (
+                    <span key={tech} className="tag tag-neutral">{tech}</span>
                   ))}
                 </div>
-              </div>
-            </div>
+              </article>
+            </li>
           ))}
-        </div>
-      </div>
+        </ol>
+      </section>
 
-      <div className="education-section">
-        <h2 className="section-subtitle">Educación y Certificaciones</h2>
+      <section className="page-section">
+        <h2 className="section-title">Educación</h2>
         <div className="education-grid">
-          {education.map((edu, index) => (
-            <div key={index} className="education-card">
-              <h3 className="edu-degree">{edu.degree}</h3>
-              <div className="edu-institution">{edu.institution}</div>
-              <div className="edu-period">{edu.period}</div>
-              <p className="edu-description">{edu.description}</p>
-            </div>
+          {education.map((edu) => (
+            <article key={edu.degree} className="card education-card">
+              <span className="icon-tile"><Icon name="graduationCap" size={20} /></span>
+              <h3 className="card-title">{edu.degree}</h3>
+              <div className="exp-company">{edu.institution}</div>
+              <div className="exp-period">{edu.period}</div>
+              <p className="card-text">{edu.description}</p>
+            </article>
           ))}
         </div>
-      </div>
+      </section>
     </div>
   );
 }

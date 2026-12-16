@@ -1,60 +1,87 @@
 import React from 'react';
 import kevinPhoto from '../assets/kevin.jpg';
-import { allProjects, technologiesCount } from '../data/projects';
+import Icon from '../components/Icon';
+import { allProjects, productionProjects, technologiesCount } from '../data/projects';
 import { getYearsOfExperience } from '../data/experience';
 import { CV_URL, CV_FILENAME } from '../data/cv';
+import { WHATSAPP_HELLO_URL } from '../data/contact';
+import { pageHref } from '../data/pages';
+
+const FEATURED_TAGS = 8;
 
 export default function Inicio() {
-  const yearsOfExperience = getYearsOfExperience();
-  const projectsCount = allProjects.length;
+  const stats = [
+    { value: `${getYearsOfExperience()}+`, label: 'Años de experiencia' },
+    { value: `${allProjects.length}`, label: 'Proyectos' },
+    { value: `${productionProjects.length}`, label: 'Plataformas en producción' },
+    { value: `${technologiesCount}+`, label: 'Tecnologías' },
+  ];
+  const featured = productionProjects[0];
 
   return (
     <div className="page-content">
-      <div className="hero-section">
+      <section className="hero">
+        <div className="hero-text">
+          <span className="eyebrow">CTO & Cofundador · Action EV</span>
+          <h1 className="hero-title">
+            Hola, soy <span className="hero-name">Kevin Cárdenas</span>
+          </h1>
+          <p className="hero-role">Full Stack Developer · Data Engineer · Matemático</p>
+          <p className="hero-description">
+            Construyo productos de software y datos de extremo a extremo: APIs, frontends,
+            apps móviles, pipelines e integraciones con IA. Enfocado en soluciones mantenibles,
+            medibles y listas para producción.
+          </p>
+          <div className="hero-cta">
+            <a href={WHATSAPP_HELLO_URL} target="_blank" rel="noreferrer" className="btn btn-primary">
+              Contáctame
+              <Icon name="arrowRight" size={16} />
+            </a>
+            <a href={CV_URL} download={CV_FILENAME} className="btn btn-secondary">
+              <Icon name="download" size={16} />
+              Descargar CV
+            </a>
+          </div>
+        </div>
         <div className="hero-photo">
           <img src={kevinPhoto} alt="Kevin Cárdenas" />
         </div>
-        <h1 className="hero-title">
-          Hola, soy <span className="highlight">Kevin Cárdenas</span>
-        </h1>
-        <p className="hero-subtitle">
-          CTO & Full Stack Developer · Data Engineer · Matemático
-        </p>
-        <p className="hero-description">
-          Cofundador y CTO de Action EV. Construyo productos de software y datos de extremo
-          a extremo: APIs, frontends, apps móviles, pipelines e integraciones con IA.
-          Enfocado en soluciones mantenibles, medibles y listas para producción.
-        </p>
+      </section>
 
-        <div className="hero-cta">
-          <a
-            href="https://wa.me/573148810204?text=Hola%20Kevin,%20me%20gustaría%20contactarte"
-            target="_blank"
-            rel="noreferrer"
-            className="btn btn-primary"
-          >
-            Contáctame
-          </a>
-          <a href={CV_URL} download={CV_FILENAME} className="btn btn-secondary">
-            Descargar CV
+      <section className="stats-grid" aria-label="Resumen">
+        {stats.map((stat) => (
+          <div key={stat.label} className="stat-card">
+            <div className="stat-number">{stat.value}</div>
+            <div className="stat-label">{stat.label}</div>
+          </div>
+        ))}
+      </section>
+
+      <section className="featured">
+        <div className="section-head">
+          <h2 className="section-title">Proyecto destacado</h2>
+          <a href={pageHref('proyectos')} className="text-link">
+            Ver todos los proyectos
+            <Icon name="arrowRight" size={16} />
           </a>
         </div>
-      </div>
-
-      <div className="stats-grid">
-        <div className="stat-card">
-          <div className="stat-number">{yearsOfExperience}+</div>
-          <div className="stat-label">Años de Experiencia</div>
-        </div>
-        <div className="stat-card">
-          <div className="stat-number">{projectsCount}+</div>
-          <div className="stat-label">Proyectos Completados</div>
-        </div>
-        <div className="stat-card">
-          <div className="stat-number">{technologiesCount}+</div>
-          <div className="stat-label">Tecnologías</div>
-        </div>
-      </div>
+        <article className="card featured-card">
+          <div className="project-meta">
+            {featured.status && <span className="badge badge-status">{featured.status}</span>}
+            {featured.client && <span className="badge">{featured.client}</span>}
+          </div>
+          <h3 className="card-title">{featured.title}</h3>
+          <p className="card-text">{featured.summary ?? featured.description}</p>
+          <div className="tag-list">
+            {featured.tags.slice(0, FEATURED_TAGS).map((tag) => (
+              <span key={tag} className="tag">{tag}</span>
+            ))}
+            {featured.tags.length > FEATURED_TAGS && (
+              <span className="tag tag-more">+{featured.tags.length - FEATURED_TAGS}</span>
+            )}
+          </div>
+        </article>
+      </section>
     </div>
   );
 }

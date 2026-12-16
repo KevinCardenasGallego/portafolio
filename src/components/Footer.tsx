@@ -1,72 +1,24 @@
 import React from 'react';
+import Icon from './Icon';
+import { EMAIL, GITHUB_URL, LINKEDIN_URL } from '../data/contact';
 
 export default function Footer() {
-  const contactInfo = {
-    email: "kevincardenasg@gmail.com",
-    location: "Colombia",
-    phone: "+57 3148810204"
-  };
-
-  const socialLinks = [
-    { name: "GitHub", url: "https://github.com/KevinCardenasGallego", icon: "github" },
-    { name: "LinkedIn", url: "https://www.linkedin.com/in/kevin-cardenas-gallego", icon: "linkedin" },
-  ];
-
   return (
     <footer className="footer">
-      <div className="footerContainer">
-        <div className="footerGrid">
-          {/* Información de Contacto */}
-          <div className="footerSection">
-            <h3 className="footerTitle">Contacto</h3>
-            <ul className="footerList">
-              <li className="footerItem">
-                <span className="footerIcon">📧</span>
-                <a href={`mailto:${contactInfo.email}`} className="footerLink">
-                  {contactInfo.email}
-                </a>
-              </li>
-              <li className="footerItem">
-                <span className="footerIcon">📍</span>
-                <span>{contactInfo.location}</span>
-              </li>
-              <li className="footerItem">
-                <span className="footerIcon">📱</span>
-                <span>{contactInfo.phone}</span>
-              </li>
-            </ul>
-          </div>
-
-          {/* Redes Sociales */}
-          <div className="footerSection">
-            <h3 className="footerTitle">Redes Sociales</h3>
-            <div className="footerSocial">
-              {socialLinks.map((link) => (
-                <a
-                  key={link.name}
-                  href={link.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="footerSocialLink"
-                  title={link.name}
-                >
-                  {link.name}
-                </a>
-              ))}
-            </div>
-          </div>
-
-          {/* Sobre el Portafolio */}
-          <div className="footerSection">
-            <h3 className="footerTitle">Sobre este sitio</h3>
-            <p className="footerText">
-              Construido con React, TypeScript y Vite.
-              Diseñado y desarrollado por Kevin Cárdenas.
-            </p>
-            <p className="footerCopyright">
-              © {new Date().getFullYear()} Kevin Cárdenas. Todos los derechos reservados.
-            </p>
-          </div>
+      <div className="footer-inner">
+        <p className="footer-text">
+          © {new Date().getFullYear()} Kevin Cárdenas · Construido con React, TypeScript y Vite
+        </p>
+        <div className="footer-links">
+          <a href={`mailto:${EMAIL}`} className="icon-button" aria-label="Email">
+            <Icon name="mail" />
+          </a>
+          <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="icon-button" aria-label="GitHub">
+            <Icon name="github" />
+          </a>
+          <a href={LINKEDIN_URL} target="_blank" rel="noreferrer" className="icon-button" aria-label="LinkedIn">
+            <Icon name="linkedin" />
+          </a>
         </div>
       </div>
     </footer>

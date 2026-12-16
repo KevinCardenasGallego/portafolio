@@ -1,4 +1,5 @@
 import React from 'react';
+import Icon, { type IconName } from '../components/Icon';
 
 interface Skill {
   category: string;
@@ -50,72 +51,63 @@ export default function Habilidades() {
     "GCP Console", "AWS Console", "Jupyter", "Postman", "LaTeX"
   ];
 
+  const competencies: { icon: IconName; title: string; text: string }[] = [
+    { icon: 'target', title: 'Resolución de problemas', text: 'Análisis profundo y soluciones creativas a desafíos técnicos complejos' },
+    { icon: 'zap', title: 'Desarrollo ágil', text: 'Iteración rápida y entrega continua de valor' },
+    { icon: 'trendingUp', title: 'Optimización', text: 'Mejora de rendimiento y eficiencia de sistemas' },
+    { icon: 'users', title: 'Trabajo en equipo', text: 'Colaboración efectiva en equipos multidisciplinarios' },
+  ];
+
   return (
     <div className="page-content">
-      <h1 className="page-title">Habilidades</h1>
-      <p className="page-description">
-        Tecnologías y herramientas con las que trabajo regularmente para 
-        construir soluciones robustas y escalables.
-      </p>
+      <header className="page-header">
+        <span className="eyebrow">Stack</span>
+        <h1 className="page-title">Habilidades</h1>
+        <p className="page-description">
+          Tecnologías y herramientas con las que trabajo regularmente para construir soluciones
+          robustas y escalables.
+        </p>
+      </header>
 
-      <div className="skills-section">
-        <h2 className="section-subtitle">Áreas de Especialización</h2>
+      <section className="page-section">
+        <h2 className="section-title">Áreas de especialización</h2>
         <div className="skills-grid">
-          {skills.map((skill, index) => (
-            <div key={index} className="skill-category">
-              <h3 className="skill-category-title">{skill.category}</h3>
-              <div className="skill-items">
-                {skill.items.map((item, i) => (
-                  <span key={i} className="skill-badge">{item}</span>
+          {skills.map((skill) => (
+            <div key={skill.category} className="card skill-card">
+              <h3 className="skill-title">{skill.category}</h3>
+              <div className="tag-list">
+                {skill.items.map((item) => (
+                  <span key={item} className="tag tag-neutral">{item}</span>
                 ))}
               </div>
             </div>
           ))}
         </div>
-      </div>
+      </section>
 
-      <div className="tools-section">
-        <h2 className="section-subtitle">Herramientas</h2>
-        <div className="tools-grid">
-          {tools.map((tool, index) => (
-            <div key={index} className="tool-item">{tool}</div>
+      <section className="page-section">
+        <h2 className="section-title">Herramientas</h2>
+        <div className="tag-list">
+          {tools.map((tool) => (
+            <span key={tool} className="tag tag-neutral tag-lg">{tool}</span>
           ))}
         </div>
-      </div>
+      </section>
 
-      <div className="competencies-section">
-        <h2 className="section-subtitle">Competencias Clave</h2>
-        <div className="competencies-list">
-          <div className="competency-item">
-            <div className="competency-icon">🎯</div>
-            <div className="competency-content">
-              <h4>Resolución de Problemas</h4>
-              <p>Análisis profundo y soluciones creativas a desafíos técnicos complejos</p>
+      <section className="page-section">
+        <h2 className="section-title">Competencias clave</h2>
+        <div className="competencies-grid">
+          {competencies.map((c) => (
+            <div key={c.title} className="card competency">
+              <span className="icon-tile"><Icon name={c.icon} size={20} /></span>
+              <div>
+                <h3 className="competency-title">{c.title}</h3>
+                <p className="competency-text">{c.text}</p>
+              </div>
             </div>
-          </div>
-          <div className="competency-item">
-            <div className="competency-icon">🚀</div>
-            <div className="competency-content">
-              <h4>Desarrollo Ágil</h4>
-              <p>Iteración rápida y entrega continua de valor</p>
-            </div>
-          </div>
-          <div className="competency-item">
-            <div className="competency-icon">📈</div>
-            <div className="competency-content">
-              <h4>Optimización</h4>
-              <p>Mejora de rendimiento y eficiencia de sistemas</p>
-            </div>
-          </div>
-          <div className="competency-item">
-            <div className="competency-icon">🤝</div>
-            <div className="competency-content">
-              <h4>Trabajo en Equipo</h4>
-              <p>Colaboración efectiva en equipos multidisciplinarios</p>
-            </div>
-          </div>
+          ))}
         </div>
-      </div>
+      </section>
     </div>
   );
 }

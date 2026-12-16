@@ -1,0 +1,10 @@
+export const EMAIL = 'kevincardenasg@gmail.com';
+export const PHONE_DISPLAY = '+57 314 881 0204';
+export const PHONE_TEL = '+573148810204';
+export const LOCATION = 'Medellín, Colombia';
+export const GITHUB_USER = 'KevinCardenasGallego';
+export const GITHUB_URL = `https://github.com/${GITHUB_USER}`;
+export const LINKEDIN_USER = 'kevin-cardenas-gallego';
+export const LINKEDIN_URL = `https://www.linkedin.com/in/${LINKEDIN_USER}`;
+export const WHATSAPP_URL = 'https://wa.me/573148810204';
+export const WHATSAPP_HELLO_URL = `${WHATSAPP_URL}?text=${encodeURIComponent('Hola Kevin, me gustaría contactarte')}`;

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import Icon from '../components/Icon';
 import { productionProjects, otherProjects, type Project } from '../data/projects';
 
 const COLLAPSED_HIGHLIGHTS = 4;
@@ -27,91 +28,97 @@ function ProjectCard({ project }: { project: Project }) {
       : project.tags.slice(0, COLLAPSED_TAGS);
 
   const hiddenTagsCount = project.tags.length - visibleTags.length;
+  const hasFooter = isExpandable || project.link || project.github;
 
   return (
-    <div className={`project-card ${expanded ? 'is-expanded' : ''}`}>
-      <div className="project-header">
-        {(project.status || project.client) && (
-          <div className="project-meta">
-            {project.status && <span className="project-status">{project.status}</span>}
-            {project.client && <span className="project-client">{project.client}</span>}
-          </div>
-        )}
-        <h3 className="project-title">{project.title}</h3>
-        <p className="project-description">{visibleDescription}</p>
-      </div>
+    <article className="card project-card">
+      {(project.status || project.client) && (
+        <div className="project-meta">
+          {project.status && <span className="badge badge-status">{project.status}</span>}
+          {project.client && <span className="badge">{project.client}</span>}
+        </div>
+      )}
+      <h3 className="card-title">{project.title}</h3>
+      <p className="card-text">{visibleDescription}</p>
 
-      <div className="project-tags">
-        {visibleTags.map((tag, i) => (
-          <span key={i} className="tag">{tag}</span>
+      <ul className="check-list">
+        {visibleHighlights.map((highlight, i) => (
+          <li key={i}>{highlight}</li>
+        ))}
+      </ul>
+
+      <div className="tag-list">
+        {visibleTags.map((tag) => (
+          <span key={tag} className="tag">{tag}</span>
         ))}
         {!expanded && hiddenTagsCount > 0 && (
           <span className="tag tag-more">+{hiddenTagsCount}</span>
         )}
       </div>
 
-      <ul className="project-highlights">
-        {visibleHighlights.map((highlight, i) => (
-          <li key={i}>{highlight}</li>
-        ))}
-      </ul>
+      {hasFooter && (
+        <div className="card-footer">
+          {isExpandable && (
+            <button
+              type="button"
+              className="text-button"
+              onClick={() => setExpanded((v) => !v)}
+              aria-expanded={expanded}
+            >
+              {expanded ? 'Ver menos' : 'Ver más'}
+              <Icon name={expanded ? 'chevronUp' : 'chevronDown'} size={16} />
+            </button>
+          )}
 
-      <div className="project-footer">
-        {isExpandable && (
-          <button
-            type="button"
-            className="project-toggle"
-            onClick={() => setExpanded((v) => !v)}
-            aria-expanded={expanded}
-          >
-            {expanded ? 'Ver menos ↑' : 'Ver más ↓'}
-          </button>
-        )}
-
-        {(project.link || project.github) && (
-          <div className="project-links">
-            {project.github && (
-              <a href={project.github} target="_blank" rel="noreferrer" className="project-link">
-                GitHub →
-              </a>
-            )}
-            {project.link && (
-              <a href={project.link} target="_blank" rel="noreferrer" className="project-link">
-                Ver sitio →
-              </a>
-            )}
-          </div>
-        )}
-      </div>
-    </div>
+          {(project.link || project.github) && (
+            <div className="card-links">
+              {project.github && (
+                <a href={project.github} target="_blank" rel="noreferrer" className="text-link">
+                  <Icon name="github" size={16} />
+                  GitHub
+                </a>
+              )}
+              {project.link && (
+                <a href={project.link} target="_blank" rel="noreferrer" className="text-link">
+                  Ver sitio
+                  <Icon name="externalLink" size={16} />
+                </a>
+              )}
+            </div>
+          )}
+        </div>
+      )}
+    </article>
   );
 }
 
 export default function Proyectos() {
   return (
     <div className="page-content">
-      <h1 className="page-title">Proyectos</h1>
-      <p className="page-description">
-        Una selección de proyectos en los que he trabajado, desde aplicaciones
-        fullstack hasta frameworks de datos a escala empresarial.
-      </p>
+      <header className="page-header">
+        <span className="eyebrow">Portafolio</span>
+        <h1 className="page-title">Proyectos</h1>
+        <p className="page-description">
+          Una selección de proyectos en los que he trabajado, desde plataformas full stack en
+          producción hasta herramientas de IA y trabajo académico.
+        </p>
+      </header>
 
-      <section className="projects-section">
-        <h2 className="projects-section-title">Proyectos en Producción</h2>
-        <p className="projects-section-subtitle">
-          Plataformas activas para clientes privados con CI/CD automatizado vía GitHub Actions.
-          El código es propiedad de cada cliente, pero su arquitectura y alcance ilustran el tipo
-          de soluciones que diseño y opero end-to-end.
+      <section className="page-section">
+        <h2 className="section-title">En producción</h2>
+        <p className="section-description">
+          Plataformas activas con CI/CD automatizado. El código de los clientes es privado, pero
+          su arquitectura y alcance ilustran el tipo de soluciones que diseño y opero de punta a punta.
         </p>
         <div className="projects-grid">
-          {productionProjects.map((p, i) => <ProjectCard key={`prod-${i}`} project={p} />)}
+          {productionProjects.map((p) => <ProjectCard key={p.title} project={p} />)}
         </div>
       </section>
 
-      <section className="projects-section">
-        <h2 className="projects-section-title">Otros Proyectos & Áreas de Trabajo</h2>
-        <div className="projects-grid">
-          {otherProjects.map((p, i) => <ProjectCard key={`other-${i}`} project={p} />)}
+      <section className="page-section">
+        <h2 className="section-title">Otros proyectos y áreas de trabajo</h2>
+        <div className="projects-grid projects-grid-2">
+          {otherProjects.map((p) => <ProjectCard key={p.title} project={p} />)}
         </div>
       </section>
     </div>

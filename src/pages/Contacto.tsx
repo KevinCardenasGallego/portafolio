@@ -1,128 +1,103 @@
 import React from 'react';
+import Icon, { type IconName } from '../components/Icon';
 import { CV_URL, CV_FILENAME } from '../data/cv';
+import {
+  EMAIL, PHONE_DISPLAY, PHONE_TEL, LOCATION, GITHUB_USER, GITHUB_URL,
+  LINKEDIN_USER, LINKEDIN_URL, WHATSAPP_URL, WHATSAPP_HELLO_URL,
+} from '../data/contact';
+
+interface ContactMethod {
+  icon: IconName;
+  title: string;
+  value: string;
+  link?: string;
+}
+
+const CONTACT_METHODS: ContactMethod[] = [
+  { icon: 'mail', title: 'Email', value: EMAIL, link: `mailto:${EMAIL}` },
+  { icon: 'whatsapp', title: 'WhatsApp', value: PHONE_DISPLAY, link: WHATSAPP_URL },
+  { icon: 'phone', title: 'Teléfono', value: PHONE_DISPLAY, link: `tel:${PHONE_TEL}` },
+  { icon: 'linkedin', title: 'LinkedIn', value: LINKEDIN_USER, link: LINKEDIN_URL },
+  { icon: 'github', title: 'GitHub', value: GITHUB_USER, link: GITHUB_URL },
+  { icon: 'mapPin', title: 'Ubicación', value: LOCATION },
+];
 
 export default function Contacto() {
-  const contactMethods = [
-    {
-      icon: '📧',
-      title: 'Email',
-      value: 'kevincardenasg@gmail.com',
-      link: 'mailto:kevincardenasg@gmail.com'
-    },
-    {
-      icon: '📍',
-      title: 'Ubicación',
-      value: 'Medellín, Colombia',
-      link: null
-    },
-    {
-      icon: '📱',
-      title: 'Teléfono',
-      value: '+57 3148810204',
-      link: 'tel:+573148810204'
-    },
-    {
-      icon: '💬',
-      title: 'WhatsApp',
-      value: '+57 3148810204',
-      link: 'https://wa.me/573148810204'
-    },
-    {
-      icon: '💼',
-      title: 'LinkedIn',
-      value: 'kevin-cardenas-gallego',
-      link: 'https://www.linkedin.com/in/kevin-cardenas-gallego'
-    },
-    {
-      icon: '💻',
-      title: 'GitHub',
-      value: 'KevinCardenasGallego',
-      link: 'https://github.com/KevinCardenasGallego'
-    }
-  ];
-
   return (
     <div className="page-content">
-      <h1 className="page-title">Contacto</h1>
-      <p className="page-description">
-        ¿Tienes un proyecto en mente o quieres colaborar? No dudes en contactarme a través de cualquiera de estos canales.
-      </p>
+      <header className="page-header">
+        <span className="eyebrow">Hablemos</span>
+        <h1 className="page-title">Contacto</h1>
+        <p className="page-description">
+          ¿Tienes un proyecto en mente o quieres colaborar? Escríbeme por cualquiera de estos canales.
+        </p>
+      </header>
 
       <div className="contact-layout">
-        <div className="contact-info">
-          <h2 className="section-subtitle">Información de Contacto</h2>
-          <div className="contact-methods">
-            {contactMethods.map((method, index) => (
-              <div key={index} className="contact-method">
-                <div className="contact-icon">{method.icon}</div>
-                <div className="contact-details">
-                  <div className="contact-label">{method.title}</div>
+        <section>
+          <h2 className="section-title">Información de contacto</h2>
+          <ul className="contact-list">
+            {CONTACT_METHODS.map((method) => {
+              const content = (
+                <>
+                  <span className="icon-tile"><Icon name={method.icon} size={18} /></span>
+                  <span className="contact-details">
+                    <span className="contact-label">{method.title}</span>
+                    <span className="contact-value">{method.value}</span>
+                  </span>
+                </>
+              );
+              return (
+                <li key={method.title}>
                   {method.link ? (
-                    <a href={method.link} target="_blank" rel="noreferrer" className="contact-value">
-                      {method.value}
+                    <a
+                      href={method.link}
+                      className="contact-item is-link"
+                      {...(method.link.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})}
+                    >
+                      {content}
                     </a>
                   ) : (
-                    <div className="contact-value">{method.value}</div>
+                    <div className="contact-item">{content}</div>
                   )}
-                </div>
-              </div>
-            ))}
-          </div>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
 
-          <div className="availability">
-            <h3 className="availability-title">Disponibilidad</h3>
-            <p>
-              Actualmente disponible para proyectos freelance y oportunidades de colaboración.
-              Tiempo de respuesta típico: 24-48 horas.
-            </p>
-          </div>
-        </div>
-
-        <div className="contact-form-container">
-          <h2 className="section-subtitle">Contáctame Directamente</h2>
-          
-          <div className="direct-contact-buttons">
-            <a 
-              href="https://wa.me/573148810204?text=Hola%20Kevin,%20me%20gustaría%20contactarte" 
-              target="_blank" 
-              rel="noreferrer"
-              className="btn btn-whatsapp"
-            >
-              <span className="btn-icon">💬</span>
+        <section className="card contact-panel">
+          <h2 className="section-title">Contáctame directamente</h2>
+          <p className="card-text">
+            Prefiero WhatsApp para respuestas rápidas. Para consultas detalladas, el email funciona
+            mejor.
+          </p>
+          <div className="contact-actions">
+            <a href={WHATSAPP_HELLO_URL} target="_blank" rel="noreferrer" className="btn btn-primary btn-block">
+              <Icon name="whatsapp" size={18} />
               Enviar WhatsApp
             </a>
-            
-            <a 
-              href="mailto:kevincardenasg@gmail.com" 
-              className="btn btn-email"
-            >
-              <span className="btn-icon">📧</span>
-              Enviar Email
+            <a href={`mailto:${EMAIL}`} className="btn btn-secondary btn-block">
+              <Icon name="mail" size={18} />
+              Enviar email
             </a>
-
-            <a 
-              href="https://www.linkedin.com/in/kevin-cardenas-gallego" 
-              target="_blank" 
-              rel="noreferrer"
-              className="btn btn-linkedin"
-            >
-              <span className="btn-icon">💼</span>
+            <a href={LINKEDIN_URL} target="_blank" rel="noreferrer" className="btn btn-secondary btn-block">
+              <Icon name="linkedin" size={18} />
               Conectar en LinkedIn
             </a>
-
-            <a href={CV_URL} download={CV_FILENAME} className="btn btn-cv">
-              <span className="btn-icon">📄</span>
+            <a href={CV_URL} download={CV_FILENAME} className="btn btn-secondary btn-block">
+              <Icon name="download" size={18} />
               Descargar hoja de vida
             </a>
           </div>
-
-          <div className="contact-note">
+          <div className="availability">
+            <span className="status-dot" aria-hidden="true" />
             <p>
-              Prefiero WhatsApp para respuestas rápidas. Para consultas detalladas, 
-              el email funciona mejor. ¡Espero tu mensaje!
+              <strong>Disponible</strong> para proyectos freelance y oportunidades de colaboración.
+              Respuesta típica en 24–48 horas.
             </p>
           </div>
-        </div>
+        </section>
       </div>
     </div>
   );

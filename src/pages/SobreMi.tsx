@@ -1,21 +1,45 @@
 import React from 'react';
 import kevinPhoto from '../assets/kevin.jpg';
+import Icon from '../components/Icon';
 import { CV_URL, CV_FILENAME } from '../data/cv';
+import { LOCATION } from '../data/contact';
+
+const INTERESTS = [
+  'Inteligencia Artificial y Automatización',
+  'Machine Learning y Data Science',
+  'Arquitectura de Software',
+  'Visualización de Datos',
+  'Matemática Teórica y Cálculo Estocástico',
+  'Tecnologías Cloud',
+  'Guitarra',
+  'Fútbol',
+  'Ajedrez',
+];
+
+const FACTS = [
+  { label: 'Rol actual', value: 'CTO & Cofundador, Action EV' },
+  { label: 'Docencia', value: 'Profesor de cátedra, UdeA' },
+  { label: 'Ubicación', value: LOCATION },
+  { label: 'Idiomas', value: 'Español (nativo) · Inglés (básico)' },
+];
 
 export default function SobreMi() {
   return (
     <div className="page-content">
-      <h1 className="page-title">Sobre Mí</h1>
-      
-      <div className="about-content">
-        <div className="about-text">
-          <p className="about-intro">
+      <header className="page-header">
+        <span className="eyebrow">Perfil</span>
+        <h1 className="page-title">Sobre Mí</h1>
+      </header>
+
+      <div className="about-layout">
+        <div className="prose">
+          <p className="lead">
             Soy matemático y desarrollador full stack, apasionado por la tecnología, los datos
             y las matemáticas, con experiencia en el desarrollo de soluciones de software y
             análisis de datos de alto impacto.
           </p>
 
-          <h2 className="section-subtitle">Mi Trayectoria</h2>
+          <h2 className="section-title">Mi trayectoria</h2>
           <p>
             Hoy soy cofundador y CTO de Action EV, donde planeé y lidero toda la tecnología de
             su plataforma de movilidad eléctrica: datos y analítica, agentes de IA,
@@ -29,43 +53,39 @@ export default function SobreMi() {
             terminando la maestría en Matemáticas con una monografía sobre ecuaciones
             diferenciales estocásticas regresivas.
           </p>
-          
-          <h2 className="section-subtitle">Filosofía de Trabajo</h2>
+
+          <h2 className="section-title">Filosofía de trabajo</h2>
           <p>
-            Creo en el código limpio, las soluciones escalables y el aprendizaje continuo. 
-            Mi enfoque combina la rigurosidad matemática con las mejores prácticas de 
+            Creo en el código limpio, las soluciones escalables y el aprendizaje continuo.
+            Mi enfoque combina la rigurosidad matemática con las mejores prácticas de
             ingeniería de software para crear sistemas robustos y eficientes.
           </p>
 
-          <h2 className="section-subtitle">Intereses</h2>
-          <ul className="interests-list">
-            <li>🤖 Inteligencia Artificial y Automatización</li>
-            <li>🔬 Machine Learning y Data Science</li>
-            <li>🏗️ Arquitectura de Software</li>
-            <li>📊 Visualización de Datos</li>
-            <li>🧮 Matemática Teórica y Cálculo Estocástico</li>
-            <li>🚀 Tecnologías Cloud</li>
-            <li>🎸 Guitarra, ⚽ fútbol y ♟️ ajedrez</li>
-          </ul>
-
-          <h2 className="section-subtitle">Idiomas</h2>
-          <ul className="interests-list">
-            <li>🇨🇴 Español — lengua materna</li>
-            <li>🇬🇧 Inglés — básico</li>
-          </ul>
-        </div>
-
-        <div className="about-image">
-          <div className="profile-card">
-            <img src={kevinPhoto} alt="Kevin Cárdenas" className="profile-avatar" />
-            <h3>Kevin Cárdenas</h3>
-            <p className="profile-role">CTO & Full Stack Developer</p>
-            <p className="profile-location">📍 Medellín, Colombia</p>
-            <a href={CV_URL} download={CV_FILENAME} className="btn btn-secondary profile-cv">
-              Descargar CV
-            </a>
+          <h2 className="section-title">Intereses</h2>
+          <div className="tag-list">
+            {INTERESTS.map((interest) => (
+              <span key={interest} className="tag tag-neutral tag-lg">{interest}</span>
+            ))}
           </div>
         </div>
+
+        <aside className="card profile-card">
+          <img src={kevinPhoto} alt="Kevin Cárdenas" className="profile-photo" />
+          <h3 className="profile-name">Kevin Cárdenas</h3>
+          <p className="profile-role">CTO & Full Stack Developer</p>
+          <dl className="profile-facts">
+            {FACTS.map((fact) => (
+              <div key={fact.label}>
+                <dt>{fact.label}</dt>
+                <dd>{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <a href={CV_URL} download={CV_FILENAME} className="btn btn-primary btn-block">
+            <Icon name="download" size={16} />
+            Descargar CV
+          </a>
+        </aside>
       </div>
     </div>
   );
