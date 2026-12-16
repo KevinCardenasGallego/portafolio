@@ -19,14 +19,14 @@ export const productionProjects: Project[] = [
       "FastAPI", "SQLAlchemy", "Alembic", "MySQL", "JWT", "2FA",
       "React", "TypeScript", "Vite", "Material UI", "Recharts", "Leaflet",
       "React Native", "Expo", "EAS",
-      "Gemini API", "OCPP 1.6J", "WebSockets", "Wallbox API", "Tuya API",
+      "LLMs", "OCPP 1.6J", "WebSockets", "Wallbox API", "Tuya API",
       "Wompi", "Factus (DIAN)", "Gmail API", "WhatsApp Cloud API",
       "Docker", "Nginx", "AWS ECS", "AWS ECR", "AWS RDS", "AWS S3", "AWS Amplify",
       "GitHub Actions", "pytest"
     ],
     highlights: [
       "Arquitectura full stack: backend FastAPI + SQLAlchemy (~775 endpoints, 190 migraciones Alembic), frontend React/TypeScript (Vite + MUI) y app móvil React Native con Expo/EAS",
-      "Lia, asistente de WhatsApp con IA (Gemini con function calling y 21 herramientas): reserva, consulta saldo y tarifas, controla cargadores y reporta incidencias; entiende audios e imágenes y tiene bandeja de supervisión humana",
+      "Lia, asistente de WhatsApp con IA (LLM con function calling y 21 herramientas): reserva, consulta saldo y tarifas, controla cargadores y reporta incidencias; entiende audios e imágenes y tiene bandeja de supervisión humana",
       "Control de cargadores multi-protocolo: APIs de Wallbox y Tuya y servidor central OCPP 1.6J por WebSocket (encendido, apagado, reinicio y consumo en vivo)",
       "Billetera digital con recargas Wompi, auto-recarga y reconciliación idempotente; facturación electrónica DIAN con cola de reintentos, refacturación y emisión masiva",
       "Tarifas versionadas por periodo, con tarifa dinámica por franja horaria e impuestos por municipio y estrato; la IA extrae de PDF los pliegos tarifarios y las facturas de energía",
@@ -46,12 +46,12 @@ export const productionProjects: Project[] = [
   },
   {
     title: "Gestión Ops — Automatizaciones con IA",
-    description: "Plataforma para liberar trabajo operativo repetitivo. Su módulo de correo sincroniza buzones, clasifica cada correo primero con reglas deterministas y después con IA (Gemini o Claude), y muestra en una bandeja de pendientes solo lo que una persona debe revisar. Su módulo de catálogo convierte fotos pegadas con Ctrl+V en fichas de producto listas para publicar.",
-    summary: "Plataforma de automatizaciones con IA: clasifica correos con reglas y LLMs (Gemini o Claude) y genera fichas de catálogo a partir de fotos. Despliegue continuo a producción con GitHub Actions.",
+    description: "Plataforma para liberar trabajo operativo repetitivo. Su módulo de correo sincroniza buzones, clasifica cada correo primero con reglas deterministas y después con IA (con proveedor y modelo configurables), y muestra en una bandeja de pendientes solo lo que una persona debe revisar.",
+    summary: "Plataforma de automatizaciones con IA: clasifica correos con reglas deterministas y LLMs, y deja para revisión humana solo lo necesario. Despliegue continuo a producción con GitHub Actions.",
     tags: [
       "FastAPI", "SQLAlchemy async", "PostgreSQL", "Alembic", "Pydantic",
       "React", "TypeScript", "Tailwind CSS", "TanStack Query", "Zustand", "Zod", "Radix UI",
-      "Gemini API", "Claude API", "Nano Banana", "IMAP",
+      "LLMs", "IMAP",
       "Docker Compose", "Caddy", "GHCR", "GitHub Actions",
       "pytest", "Vitest", "MSW", "mypy", "ruff"
     ],
@@ -60,7 +60,6 @@ export const productionProjects: Project[] = [
       "Categorización en cuatro dimensiones; si la IA propone un área nueva, la sugiere sin crearla sola, y la recategorización solo toca correos sin categoría o con baja confianza",
       "Sincronización de buzones Gmail / Google Workspace por IMAP (por UID) con carga histórica por lotes",
       "Configuración de IA desde la app: la API key se valida con el proveedor, se guarda cifrada y el modelo de cada tarea se cambia sin reiniciar",
-      "Catálogo: la IA extrae nombre, REF, empaque, precio y medidas de las fotos; Nano Banana deja el producto sobre fondo blanco y la app compone la ficha con la marca del proveedor",
       "RBAC con permisos fijos y roles editables, sesión en cookie httpOnly y contraseñas con Argon2",
       "Calidad estricta: mypy --strict, ruff, ESLint, Prettier, pytest con integración contra PostgreSQL y Vitest + MSW",
       "Despliegue continuo: GitHub Actions verifica, publica imágenes en GHCR y despliega por SSH en un VPS detrás de Caddy",
@@ -123,32 +122,6 @@ export const productionProjects: Project[] = [
 ];
 
 export const otherProjects: Project[] = [
-  {
-    title: "Generador de Catálogos de Productos con IA",
-    description: "Pipeline que convierte fotos de productos en fichas de catálogo (PNG de 1500 × 2000) y en un catálogo PDF con la marca de cada cliente. Gemini lee los datos de las fotos y Nano Banana las retoca; los textos los dibuja el código, no la IA, así que referencias y precios salen siempre exactos.",
-    tags: ["Python", "Gemini API", "Nano Banana", "Pillow", "pypdfium2", "Pydantic", "Jupyter", "pytest"],
-    highlights: [
-      "Extracción con IA de nombre, categoría, REF, empaque, precio y medidas desde fotos, imágenes sueltas o catálogos viejos en PDF",
-      "Retoque con Nano Banana: deja solo el producto sobre fondo blanco, sin cotas, códigos ni logos",
-      "Composición de la ficha con la marca del proveedor: encabezado, medidas, precio y pie con logo, teléfonos, sedes y redes",
-      "Flujo multi-cliente por carpetas y regla de negocio que no procesa (ni paga el retoque de) productos sin precio",
-      "Suite de tests con pytest para composición, PDF y pipeline"
-    ],
-    client: "Cliente privado",
-    status: "En uso"
-  },
-  {
-    title: "Mejora de Imágenes con IA",
-    description: "Herramienta para mejorar banners, tarjetas y fotos con la IA de Google: retoque guiado por indicaciones, ampliación de resolución sin cambiar el encuadre y pasos locales sin costo, con un control que avisa si la IA alteró algún texto.",
-    tags: ["Python", "Gemini API", "Nano Banana", "Pillow", "NumPy", "Jupyter", "pytest"],
-    highlights: [
-      "Retoque con Nano Banana según indicaciones (\"más luz en la cara\"), con fotos de referencia opcionales",
-      "Ampliación a 2K, 4K u 8K sin cambiar contenido ni encuadre",
-      "Verificación de textos antes y después de cada paso con IA: avisa si cambió una letra o un número (teléfono, correo)",
-      "Pasos locales gratuitos: recorte de bordes e igualación exacta del color de marca en textos e íconos",
-      "Historial por imagen con pasos numerados, costo de cada uno y opción de volver a cualquier paso"
-    ]
-  },
   {
     title: "Métodos Numéricos para EDERs",
     description: "Código y experimentos numéricos de mi monografía de maestría «Ecuaciones Diferenciales Estocásticas Regresivas: una Introducción» (Universidad de Antioquia, 2026), publicados para que cada resultado sea verificable y reproducible.",

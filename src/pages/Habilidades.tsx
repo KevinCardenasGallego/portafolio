@@ -14,7 +14,7 @@ export default function Habilidades() {
     },
     {
       category: "IA Generativa & Automatización",
-      items: ["Gemini API", "Claude API", "Nano Banana", "Agentes con Function Calling", "Clasificación con LLMs", "Extracción de Datos desde PDF e Imágenes", "Automatización de Procesos"]
+      items: ["Integración de LLMs", "Agentes con Function Calling", "Clasificación con LLMs", "Extracción de Datos desde PDF e Imágenes", "Automatización de Procesos"]
     },
     {
       category: "Analítica de Datos",

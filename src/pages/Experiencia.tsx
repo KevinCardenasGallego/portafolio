@@ -22,11 +22,11 @@ export default function Experiencia() {
         "Lidero al equipo de desarrollo y el flujo de entrega por entornos dev → QA → producción",
         "Dirigí la integración con cargadores (Wallbox, Tuya y protocolo OCPP 1.6J), pagos con Wompi y facturación electrónica DIAN",
         "Desarrollé el BI para la gerencia (metas, usabilidad, ventas por sede, proyecciones) y los informes de gestión",
-        "Incorporamos IA: asistente de WhatsApp con Gemini y lectura automática de pliegos tarifarios y facturas en PDF",
+        "Incorporamos IA: asistente conversacional en WhatsApp y lectura automática de pliegos tarifarios y facturas en PDF",
         "Infraestructura y operación en AWS (ECS, ECR, RDS, S3, Amplify) con CI/CD en GitHub Actions",
         "Presenté la plataforma en el Congreso Nacional de Propiedad Horizontal (La Lonja, 2026)"
       ],
-      technologies: ["Python", "FastAPI", "React", "TypeScript", "React Native", "MySQL", "AWS", "GitHub Actions", "Gemini API", "OCPP", "IoT"]
+      technologies: ["Python", "FastAPI", "React", "TypeScript", "React Native", "MySQL", "AWS", "GitHub Actions", "LLMs", "OCPP", "IoT"]
     },
     {
       position: "Consultor & Desarrollador Freelance Full Stack",
@@ -36,11 +36,11 @@ export default function Experiencia() {
       achievements: [
         "Plataformas en producción para clientes privados con CI/CD en GitHub Actions y despliegue en AWS ECS o VPS",
         "Diseño end-to-end: backend FastAPI, frontend React/TypeScript y bases de datos MySQL / PostgreSQL",
-        "Automatizaciones con IA generativa: clasificación de correos con LLMs (Gemini, Claude) y generación de catálogos e imágenes de producto con Nano Banana",
+        "Automatizaciones con IA generativa, como la clasificación de correos con LLMs y revisión humana de los casos dudosos",
         "Integraciones con pasarelas de pago (Wompi, Mercado Pago)",
         "Gestión directa de la relación con cliente: levantamiento de requerimientos, entrega y operación"
       ],
-      technologies: ["FastAPI", "React", "TypeScript", "PostgreSQL", "MySQL", "Docker", "AWS ECS", "GitHub Actions", "Gemini API", "Claude API"]
+      technologies: ["FastAPI", "React", "TypeScript", "PostgreSQL", "MySQL", "Docker", "AWS ECS", "GitHub Actions", "LLMs"]
     },
     {
       position: "Profesor de Cátedra",
