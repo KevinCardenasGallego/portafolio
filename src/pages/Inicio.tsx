@@ -26,7 +26,7 @@ export default function Inicio() {
           <h1 className="hero-title">
             Hola, soy <span className="hero-name">Kevin Cárdenas</span>
           </h1>
-          <p className="hero-role">Full Stack Developer · Data Engineer · Matemático</p>
+          <p className="hero-role">Desarrollador Full Stack · Ingeniería de Datos · Matemático</p>
           <p className="hero-description">
             Construyo productos de software y datos de extremo a extremo: APIs, frontends,
             apps móviles, pipelines e integraciones con IA. Enfocado en soluciones mantenibles,

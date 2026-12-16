@@ -72,7 +72,7 @@ export default function SobreMi() {
         <aside className="card profile-card">
           <img src={kevinPhoto} alt="Kevin Cárdenas" className="profile-photo" />
           <h3 className="profile-name">Kevin Cárdenas</h3>
-          <p className="profile-role">CTO & Full Stack Developer</p>
+          <p className="profile-role">CTO · Desarrollador Full Stack</p>
           <dl className="profile-facts">
             {FACTS.map((fact) => (
               <div key={fact.label}>
